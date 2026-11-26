@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yapay Zeka Destekli Yazılım Test Mühendisliği & Rest Assured Sunumu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    padding: 48px 64px 80px 64px;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .slide.active { display: flex; }
+  .badge {
+    display: inline-block;
+    background: #172554;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    width: fit-content;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 38px; font-weight: 800; margin-bottom: 8px; color: #f8fafc; }
+  .subtitle { font-size: 17px; color: #94a3b8; margin-bottom: 28px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; flex: 1; }
+  .card {
+    background: #1e293b;
+    border: 2px solid #38bdf8;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.green { border-color: #4ade80; }
+  .card.amber { border-color: #fbbf24; }
+  .card h2 { font-size: 22px; margin-bottom: 16px; color: #38bdf8; }
+  .card.green h2 { color: #4ade80; }
+  .card.amber h2 { color: #fbbf24; }
+  .card ul { list-style: none; }
+  .card ul li {
+    font-size: 17px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    padding-left: 22px;
+    position: relative;
+    color: #e2e8f0;
+  }
+  .card ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #38bdf8;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  .card.green ul li::before { color: #4ade80; }
+  .card.amber ul li::before { color: #fbbf24; }
+  pre {
+    background: #090e1a;
+    border: 2px solid #4ade80;
+    border-radius: 16px;
+    padding: 22px;
+    font-family: 'Consolas', monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #f8fafc;
+    overflow-x: auto;
+  }
+  .comment { color: #fbbf24; }
+  .keyword { color: #38bdf8; font-weight: bold; }
+  .string { color: #4ade80; }
+  .hero {
+    margin: auto;
+    max-width: 1050px;
+    width: 100%;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid #38bdf8;
+    border-radius: 24px;
+    padding: 56px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+  }
+  .hero h1 { font-size: 44px; line-height: 1.25; margin: 16px 0 24px 0; }
+  .tech-pills { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+  .pill {
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid #4ade80;
+    color: #4ade80;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #090e1a;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 64px;
+  }
+  .nav-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .nav-btn:hover { background: #38bdf8; color: #0f172a; }
+  @media print {
+    body { overflow: visible; }
+    .slide { display: flex !important; page-break-after: always; height: 100vh; }
+    .nav-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLAYT 1: KAPAK -->
+<div class="slide active">
+  <div class="hero">
+    <div class="badge">YAZILIM TEST MÜHENDİSLİĞİ PROJE ÖDEVİ</div>
+    <h1>Yapay Zeka Destekli Yazılım Test Mühendisliği &<br>Rest Assured ile Otomatik Servis Regresyon Testi</h1>
+    <p style="font-size:19px; color:#cbd5e1; margin-bottom:20px;">
+      Online REST API servisi üzerinde <b>GET</b> ve <b>POST (Request Body)</b> istekleri ile Status Code, Response Body ve Yanıt Süresi doğrulamalarını içeren otomatik regresyon testi projesi.
+    </p>
+    <div class="tech-pills">
+      <span class="pill">☕ Java</span>
+      <span class="pill">📦 Maven</span>
+      <span class="pill">🧪 JUnit 5</span>
+      <span class="pill">🚀 Rest Assured 5.4</span>
+      <span class="pill">🤖 AI Destekli Test</span>
+    </div>
+    <p style="font-size:14px; color:#64748b; margin-top:24px;">
+      İpucu: Slaytlar arasında geçiş yapmak için <b>Sağ / Sol Yön Tuşlarını (⬅️ ➡️)</b> veya alttaki butonları kullanabilirsiniz. (F11 ile tam ekran yapabilirsiniz).
+    </p>
+  </div>
+</div>
+
+<!-- SLAYT 2: YAZILIM TEST MÜHENDİSLİĞİ VE REGRESYON -->
+<div class="slide">
+  <div class="badge">BÖLÜM 1 • TEMEL KAVRAMLAR</div>
+  <h1>Yazılım Test Mühendisliği ve Otomatik Regresyon Testi</h1>
+  <p class="subtitle">Teoriden pratiğe: Neden otomatik servis regresyon testi yazıyoruz?</p>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Yazılım Test Mühendisliği Nedir?</h2>
+      <ul>
+        <li><b>Kalite ve Risk Azaltma:</b> Yazılımın kalitesini değerlendirmenin ve canlı ortamda oluşabilecek arıza riskini azaltmanın temel sürecidir (ISTQB).</li>
+        <li><b>Süreç Bütünlüğü:</b> Sadece yazılımı çalıştırmak değil; planlama, analiz, tasarım, uyarlama, koşum ve doğrulama/sağlama aktivitelerinin bütünüdür.</li>
+        <li><b>Erken Test (Shift-Left):</b> Hataların yaşam döngüsünün erken aşamalarında yakalanarak maliyetin düşürülmesini sağlar.</li>
+        <li><b>Test Çeşitleri:</b> Hem fonksiyonel (ne yaptığı) hem de fonksiyonel olmayan (ne kadar hızlı/iyi yaptığı) kontrolleri kapsar.</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h2>Otomatik Regresyon Testi ve Bizim Projemiz</h2>
+      <ul>
+        <li><b>Regresyon Testi:</b> Kodda yapılan bir değişikliğin veya yeni özelliğin mevcut çalışan servisleri bozmadığını (yan etki yaratmadığını) doğrulamaktır.</li>
+        <li><b>Neden Otomasyon?</b> Sürekli büyüyen sistemlerde manuel regresyon testi zaman kaybıdır; regresyon testleri otomasyon için en güçlü adaydır.</li>
+        <li><b>Bizim Projemizdeki Uygulama:</b> Java, Maven, JUnit 5 ve Rest Assured kullanarak online bir servise otomatik regresyon testi yazdık.</li>
+        <li>Her kod değişikliğinde tek tıkla <b>GET</b> ve <b>POST</b> servislerinin bozulmadan 3 saniye altında doğru cevap döndüğünü doğruluyoruz.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLAYT 3: YAPAY ZEKA DESTEKLİ YAZILIM TEST MÜHENDİSLİĞİ -->
+<div class="slide">
+  <div class="badge">BÖLÜM 2 • MODERN YAKLAŞIM</div>
+  <h1>Yapay Zeka (AI) Destekli Yazılım Test Mühendisliği</h1>
+  <p class="subtitle">Yapay zeka klasik test süreçlerini ve bizim yazdığımız API regresyon testlerini nasıl dönüştürüyor?</p>
+  <div class="grid-3">
+    <div class="card">
+      <h2>1. Otomatik Test & Kod Üretimi</h2>
+      <ul>
+        <li>AI araçları (LLM'ler, Copilot vb.) API dokümanlarını (Swagger/OpenAPI) analiz ederek <b>Rest Assured GET ve POST</b> test kodlarını saniyeler içinde üretir.</li>
+        <li>Sınır değerleri, denklik paylarını ve JSON Request Body verilerini otomatik tasarlar.</li>
+        <li>Test tasarım ve uyarlama süresini %70'e varan oranda kısaltır.</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h2>2. Self-Healing (Kendi Kendini İyileştirme)</h2>
+      <ul>
+        <li>Klasik test otomasyonunun en büyük riski <b>bakım eforudur</b> (endpoint veya JSON alanı değiştiğinde testin kırılması).</li>
+        <li>AI destekli test araçları, servisteki yapısal değişiklikleri algılar ve test betiklerini otomatik günceller.</li>
+        <li>Yanlış pozitif (False Positive) alarmları azaltarak güvenilirliği artırır.</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h2>3. Akıllı Risk ve Hata Tahminleme</h2>
+      <ul>
+        <li><b>ISTQB Prensibi:</b> <i>"Hatalar yazılımın belli alanlarında yoğunlaşır."</i></li>
+        <li>AI, geçmiş kod değişikliklerini ve hata kayıtlarını analiz ederek hangi serviste regresyon riski yüksekse önce o testleri koşturur.</li>
+        <li>Log analizi ve kök neden analizini (Root Cause Analysis) hızlandırır.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLAYT 4: KENDİ KODUMUZ 1 - GET İSTEĞİ -->
+<div class="slide">
+  <div class="badge">BÖLÜM 3 • KENDİ KODUMUZ (1/2)</div>
+  <h1>Projemizdeki GET İsteği ile Otomatik Regresyon Testi</h1>
+  <p class="subtitle">ApiRegressionTest.java &rarr; getUserRegressionTest() metodumuzda gerçekleştirdiğimiz 3 temel kontrol</p>
+  <div class="grid-2">
+    <pre>
+<span class="keyword">@Test</span>
+<span class="keyword">public void</span> getUserRegressionTest() {
+    given()
+        .accept(ContentType.JSON)
+    .when()
+        <span class="comment">// 1. Online servise GET isteği atıyoruz</span>
+        .get(<span class="string">"/users/1"</span>)
+    .then()
+        .log().all()
+        <span class="comment">// 2. KONTROL 1: Status Code (200 OK)</span>
+        .statusCode(200)
+
+        <span class="comment">// 3. KONTROL 2: Response Body Değer Kontrolleri</span>
+        .body(<span class="string">"id"</span>, equalTo(1))
+        .body(<span class="string">"name"</span>, equalTo(<span class="string">"Leanne Graham"</span>))
+        .body(<span class="string">"username"</span>, equalTo(<span class="string">"Bret"</span>))
+        .body(<span class="string">"email"</span>, containsString(<span class="string">"@"</span>))
+
+        <span class="comment">// 4. KONTROL 3: Süre Kontrolü (&lt; 3000 ms)</span>
+        .time(lessThan(3000L));
+}</pre>
+    <div class="card">
+      <h2>GET Testimizde Neyi Doğruladık?</h2>
+      <ul>
+        <li><b>Hedef Servis:</b> <code>jsonplaceholder.typicode.com/users/1</code></li>
+        <li><b>1. Status Code Kontrolü (Fonksiyonel):</b> Servisin ayakta olduğunu ve başarılı okuma anlamına gelen <b>HTTP 200 OK</b> döndüğünü doğruladık.</li>
+        <li><b>2. Response Body Kontrolü (Fonksiyonel):</b> Gelen JSON cevabı içindeki <code>id</code>, <code>name</code> ("Leanne Graham"), <code>username</code> ("Bret") ve <code>email</code> alanlarının bozulmadığını doğruladık.</li>
+        <li><b>3. Süre Kontrolü (Fonksiyonel Olmayan / Performans):</b> Cevabın <b>3000 ms (3 saniye) altında</b> döndüğünü kontrol ederek performans regresyonu olmadığını kanıtladık.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLAYT 5: KENDİ KODUMUZ 2 - POST İSTEĞİ -->
+<div class="slide">
+  <div class="badge">BÖLÜM 3 • KENDİ KODUMUZ (2/2)</div>
+  <h1>Projemizdeki POST İsteği (Request Body) Regresyon Testi</h1>
+  <p class="subtitle">ApiRegressionTest.java &rarr; createPostRegressionTest() metodumuzda JSON Request Body gönderimi ve doğrulaması</p>
+  <div class="grid-2">
+    <pre style="border-color:#fbbf24;">
+<span class="comment">// Göndereceğimiz JSON Request Body</span>
+String requestBody = <span class="string">"""
+    {
+        "title": "Yazilim Test Muhendisligi Regresyon Testi",
+        "body": "Rest Assured ile otomatik GET ve POST...",
+        "userId": 1
+    } """</span>;
+
+given()
+    .contentType(ContentType.JSON)
+    .body(requestBody) <span class="comment">// 1. JSON Request Body ekleniyor</span>
+.when()
+    .post(<span class="string">"/posts"</span>)    <span class="comment">// 2. POST isteği gönderiliyor</span>
+.then()
+    <span class="comment">// 3. KONTROL 1: Status Code (201 Created)</span>
+    .statusCode(201)
+    <span class="comment">// 4. KONTROL 2: Response Body Değer Kontrolleri</span>
+    .body(<span class="string">"title"</span>, equalTo(<span class="string">"Yazilim Test Muhendisligi Regresyon Testi"</span>))
+    .body(<span class="string">"userId"</span>, equalTo(1))
+    .body(<span class="string">"id"</span>, notNullValue())
+    <span class="comment">// 5. KONTROL 3: Süre Kontrolü (&lt; 3000 ms)</span>
+    .time(lessThan(3000L));</pre>
+    <div class="card green">
+      <h2>POST Testimizde Neyi Doğruladık?</h2>
+      <ul>
+        <li><b>Request Body Gönderimi:</b> Sunucuya JSON formatında <code>title</code>, <code>body</code> ve <code>userId</code> içeren bir istek gövdesi gönderdik.</li>
+        <li><b>1. Status Code Kontrolü:</b> Yeni bir kayıt başarıyla oluşturulduğu için <b>HTTP 201 (Created)</b> durum kodunun döndüğünü doğruladık.</li>
+        <li><b>2. Response Body Kontrolü:</b> Gönderdiğimiz JSON verilerinin sunucu tarafından doğru kaydedildiğini ve yeni kayda otomatik bir <code>id</code> (101) atandığını doğruladık.</li>
+        <li><b>3. Süre Kontrolü:</b> Veri yazma işleminin de <b>3000 ms (3 saniye) altında</b> tamamlandığını doğruladık.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLAYT 6: SONUÇ -->
+<div class="slide">
+  <div class="badge">BÖLÜM 4 • SONUÇ VE KAZANIMLAR</div>
+  <h1>Proje Çıktıları ve Genel Değerlendirme</h1>
+  <p class="subtitle">Otomatik regresyon testimizin ve yapay zeka destekli test yaklaşımının sağladığı kazanımlar</p>
+  <div class="grid-2">
+    <div class="card green">
+      <h2>Projede Tamamlanan Gereksinimler</h2>
+      <ul>
+        <li><b>Java + Maven + JUnit 5 + Rest Assured</b> test otomasyon mimarisi kuruldu.</li>
+        <li>Online servis üzerinde çalışan <b>GET</b> ve <b>POST (JSON Request Body)</b> otomatik regresyon testleri yazıldı.</li>
+        <li><b>Status Code (200 & 201)</b>, <b>Response Body</b> beklenen değer ve <b>Süre (&lt; 3000 ms)</b> kontrollerinin tamamı sağlandı.</li>
+        <li>Tüm testler canlı olarak koşturulup <b>0 Hata (BUILD SUCCESS)</b> ile doğrulandı.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Kazanımlar ve Sonuç</h2>
+      <ul>
+        <li>Manuel olarak tekrar tekrar yapılması gereken API kontrolleri, saniyeler içinde çalışan <b>otomatik regresyon testine</b> dönüştürüldü.</li>
+        <li>Hem <b>fonksiyonel</b> (Status Code & Body) hem de <b>fonksiyonel olmayan</b> (Yanıt Süresi) test çeşitleri tek çatı altında birleştirildi.</li>
+        <li>Yapay zeka destekli test mühendisliği pratikleriyle birleştirildiğinde, bu testlerin üretimi ve bakımı çok daha hızlı ve sürdürülebilir hale gelmektedir.</li>
+        <li><b>Dinlediğiniz için teşekkür ederim!</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn" onclick="changeSlide(-1)">⬅️ Önceki Slayt</button>
+  <span id="slide-indicator" style="color:#94a3b8; font-weight:600;">Slayt 1 / 6</span>
+  <button class="nav-btn" onclick="changeSlide(1)">Sonraki Slayt ➡️</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const indicator = document.getElementById('slide-indicator');
+  function changeSlide(dir) {
+    slides[current].classList.remove('active');
+    current = (current + dir + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    indicator.textContent = `Slayt ${current + 1} / ${slides.length}`;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+</script>
+</body>
+</html>
